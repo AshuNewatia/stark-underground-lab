@@ -14,6 +14,7 @@ An interactive 3D Three.js web scene and **Lively Wallpaper** environment featur
 
 ```text
 ├── index.html                   # Main entry point
+├── LICENSE                      # MIT License
 ├── LivelyInfo.json              # Lively Wallpaper metadata
 ├── LivelyProperties.json        # Customizable Lively Wallpaper settings
 ├── START-media-helper.bat       # Launcher for the Windows media helper
@@ -31,3 +32,35 @@ An interactive 3D Three.js web scene and **Lively Wallpaper** environment featur
 ├── photos/                      # Scene textures/images
 ├── styles/                      # Main and HUD stylesheets
 └── licenses/                    # Third-party license notices
+```
+
+## Getting Started
+
+### Option 1: Use with Lively Wallpaper (Windows)
+1. Download or clone this repository.
+2. Open **Lively Wallpaper** and click **Add Wallpaper (+)**.
+3. Drag and drop `index.html` (or the zipped folder) into Lively.
+4. *(Optional)* Run `START-media-helper.bat` if you want local media/audio helper integration.
+
+### Option 2: Run Locally in a Browser
+Because the project loads ES modules and `.glb` 3D models, it must be served over a local web server (opening `index.html` directly via `file://` will trigger CORS errors).
+
+Using Python:
+```bash
+python -m http.server 8000
+```
+Or using Node.js:
+```bash
+npx serve .
+```
+Then open `http://localhost:8000` in your browser.
+
+## Controls
+
+Refer to `README_CONTROLS.txt` for the full list of camera, HUD, and interactive controls.
+
+## Credits & Licenses
+
+- **Project license**: MIT — see [LICENSE](LICENSE).
+- **3D model credits**: See `models/ATTRIBUTION.md`.
+- **Third-party libraries**: See `licenses/THIRD_PARTY.md`.
