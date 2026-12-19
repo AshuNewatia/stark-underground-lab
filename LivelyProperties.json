@@ -1,0 +1,60 @@
+{
+  "suitVariant": {
+    "type": "dropdown",
+    "value": 0,
+    "text": "Armor Variant",
+    "items": [
+      "Mark LXXXV (Crimson & Gold)",
+      "Mark II (Chrome)",
+      "Mark XLII (Gold)",
+      "War Machine",
+      "Mark XV Stealth"
+    ]
+  },
+  "dronesActive": {
+    "type": "checkbox",
+    "value": true,
+    "text": "Autonomous Flying Drones"
+  },
+  "robotsActive": {
+    "type": "checkbox",
+    "value": true,
+    "text": "Maintenance Robots & Arms"
+  },
+  "hudOverlay": {
+    "type": "checkbox",
+    "value": true,
+    "text": "Show JARVIS HUD"
+  },
+  "mouseParallax": {
+    "type": "checkbox",
+    "value": true,
+    "text": "Enable Mouse Parallax"
+  },
+  "quality": {
+    "type": "dropdown",
+    "value": 0,
+    "text": "Render Quality",
+    "items": [
+      "Auto (adaptive)",
+      "High",
+      "Balanced",
+      "Eco"
+    ]
+  },
+  "reflections": {
+    "type": "checkbox",
+    "value": true,
+    "text": "Floor Reflections"
+  },
+  "visualizer3d": {
+    "type": "checkbox",
+    "value": true,
+    "text": "3D Audio Visualizer"
+  },
+  "30fps": {
+    "type": "checkbox",
+    "value": true,
+    "text": "30 FPS Eco Cap"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "AppVersion": "2.0.6.0",
+  "Title": "STARK UNDERGROUND LAB // AUTONOMOUS",
+  "Thumbnail": "5hhxt0u4.jpg",
+  "Preview": "5hhxt0u4.jpg",
+  "Desc": "Underground Stark Industries lab with the detailed Iron Man armor: six inverse-kinematics robotic arms servicing it, four physics-flown drones, patrolling robots, holographic armor projection, JARVIS core, live diagnostic displays, beat-reactive arc reactor and 3D audio visualizer, reflective floor, 5 armor finishes, Suit Scan and media player.",
+  "Author": "Stark Underground Lab Mark X (Three.js + Lively Wallpaper)",
+  "License": "MIT",
+  "Contact": "https://github.com/rocksdanister/lively",
+  "Type": 1,
+  "FileName": "index.html",
+  "Arguments": "--system-nowplaying --audio --pause-event true",
+  "IsAbsolutePath": false,
+  "Id": null,
+  "Tags": null,
+  "Version": 5
+}

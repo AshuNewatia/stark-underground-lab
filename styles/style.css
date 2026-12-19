@@ -1,0 +1,7 @@
+
+* { box-sizing: border-box; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #04070d; }
+#container { position: fixed; inset: 0; z-index: 1; opacity: 0; transition: opacity 0.9s ease; }
+#container.fadeIn { opacity: 1; }
+#loader { position: fixed; inset: 0; margin: auto; width: 92px; height: 92px; border-radius: 50%; border: 3px solid rgba(56,220,255,0.16); border-top-color: #38dcff; border-bottom-color: #ff2e3b; animation: spin 1s linear infinite; z-index: 40; box-shadow: 0 0 28px rgba(56,220,255,0.35); }
+@keyframes spin { to { transform: rotate(360deg); } }

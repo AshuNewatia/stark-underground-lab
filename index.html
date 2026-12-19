@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Stark Underground Lab // Mark LXXXV</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, user-scalable=no, minimum-scale=1.0, maximum-scale=1.0" />
+    <link rel="stylesheet" href="styles/style.css" />
+    <link rel="stylesheet" href="styles/hud.css" />
+  </head>
+  <body>
+    <div id="loader"></div>
+    <div id="container"></div>
+    <canvas id="fx"></canvas>
+
+    <div class="cn tl"></div><div class="cn tr"></div><div class="cn bl"></div><div class="cn br"></div>
+
+    <div id="hud">
+      <!-- Top-Right: Arc Reactor Clock + Underground Lab Telemetry -->
+      <div id="reactor">
+        <div id="dial">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <defs><radialGradient id="cg"><stop offset="0" stop-color="#fff" stop-opacity=".92"/><stop offset=".55" stop-color="var(--ac)"/><stop offset="1" stop-color="var(--ac)" stop-opacity="0"/></radialGradient></defs>
+            <circle class="r1" cx="100" cy="100" r="96" fill="none" stroke="var(--ac)" stroke-opacity=".55" stroke-width="5" stroke-dasharray="1.2 6.3"/>
+            <circle class="r2" cx="100" cy="100" r="86" fill="none" stroke="var(--ac2)" stroke-width="2.5" stroke-dasharray="90 40 30 40" stroke-opacity=".85"/>
+            <circle class="r3" cx="100" cy="100" r="77" fill="none" stroke="var(--ac)" stroke-opacity=".4" stroke-width="1" stroke-dasharray="4 4"/>
+            <circle id="coil" class="r2" cx="100" cy="100" r="62" fill="none" stroke="var(--ac)" stroke-width="12" stroke-dasharray="28 11.9" stroke-opacity=".9"/>
+            <circle cx="100" cy="100" r="53" fill="none" stroke="var(--ac)" stroke-width="1.5"/>
+            <circle id="core" cx="100" cy="100" r="50" fill="url(#cg)"/>
+            <circle cx="100" cy="100" r="44" fill="rgba(4,9,16,.76)"/>
+            <circle cx="100" cy="100" r="44" fill="none" stroke="var(--ac)" stroke-opacity=".4" stroke-width=".8"/>
+          </svg>
+          <div id="clock">00:00</div>
+        </div>
+        <div id="greet">Good evening, sir</div>
+        <div id="date"></div>
+        <div id="tele">
+          <div class="th"><span id="tSuit">MARK LXXXV</span> &middot; ONLINE</div>
+          <div class="tr"><span>Arc output</span><b id="tPwr">100%</b></div>
+          <div class="bar"><i id="tBar"></i></div>
+          <div class="tr"><span>Audio feed</span><b id="tFeed">Standby</b></div>
+          <div class="tr"><span>Robotics</span><b id="tBots">Active</b></div>
+          <div class="tr"><span>Drones</span><b id="tDrones">4 Airborne</b></div>
+          <button id="bScan" title="Run 3D holographic suit diagnostic scan (S)">&#9678; RUN SUIT SCAN</button>
+        </div>
+      </div>
+
+      <!-- Bottom-Left: Stark Industries Integrated Music Player -->
+      <div id="np" class="idle">
+        <div id="npTop">
+          <div id="art" title="Click to toggle playlist or drop MP3/WAV files">
+            <img alt="" src="photos/painting.jpg" />
+          </div>
+          <div id="meta">
+            <div id="state">
+              <i></i>
+              <span id="stateTxt">Standby</span>
+              <span id="miniEq" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></span>
+            </div>
+            <span id="title">Awaiting Audio Signal</span>
+            <span id="artist">Play system media or drop local MP3/WAV files here</span>
+          </div>
+          <div id="ctl">
+            <button id="bPrev" title="Previous track" aria-label="Previous track">
+              <svg viewBox="0 0 24 24"><path d="M4.5 5H7v14H4.5zM18 5l-9 7 9 7z"/></svg>
+            </button>
+            <button id="bPlay" class="primary" title="Play / Pause (Space)" aria-label="Play or pause">
+              <svg viewBox="0 0 24 24"><path id="icPause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" style="display:none"/><path id="icPlay" d="M8 5l11 7-11 7z"/></svg>
+            </button>
+            <button id="bNext" title="Next track" aria-label="Next track">
+              <svg viewBox="0 0 24 24"><path d="M6 5l9 7-9 7zM17 5h2.5v14H17z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="progRow">
+          <span id="tCur">0:00</span>
+          <div id="progWrap" title="Click to seek"><div id="progFill"></div></div>
+          <span id="tDur">--:--</span>
+        </div>
+
+        <div id="npSub">
+          <div class="subGroup">
+            <button id="bShuf" class="miniBtn" title="Shuffle playlist" aria-label="Shuffle">
+              <svg viewBox="0 0 24 24"><path d="M16 3h5v5h-2V6.4l-4.3 4.3-1.4-1.4L17.6 5H16V3zM4 6h4.2l8.5 8.5L18.6 13H21v5h-5v-2h1.6l-2.3-2.3L6.8 5.2 4 8V6zm0 10h2.8l3.1-3.1 1.4 1.4L7.6 18H4v-2z"/></svg>
+            </button>
+            <button id="bLoop" class="miniBtn" title="Repeat track" aria-label="Repeat">
+              <svg viewBox="0 0 24 24"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>
+            </button>
+            <button id="bLoad" class="miniBtn" title="Load local MP3/WAV/OGG files" aria-label="Load local audio">
+              <svg viewBox="0 0 24 24"><path d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z"/></svg>
+            </button>
+            <button id="bQueue" class="miniBtn" title="Playlist queue" aria-label="Playlist queue">
+              <svg viewBox="0 0 24 24"><path d="M3 6h14v2H3V6zm0 5h14v2H3v-2zm0 5h10v2H3v-2zm16-2v6l5-3-5-3z"/></svg>
+            </button>
+          </div>
+          <div class="volGroup">
+            <button id="bMute" class="miniBtn" title="Mute / Unmute" aria-label="Mute">
+              <svg viewBox="0 0 24 24">
+                <path id="icVolOn" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/>
+                <path id="icVolOff" d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.8 8.8 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3z" style="display:none"/>
+              </svg>
+            </button>
+            <input id="volSlider" type="range" min="0" max="1" step="0.02" value="0.8" title="Volume" aria-label="Volume" />
+          </div>
+        </div>
+        <input id="audioFile" type="file" accept="audio/*" multiple hidden />
+      </div>
+
+      <div id="queuePop" class="hide" role="dialog" aria-label="Playlist Queue">
+        <div class="qHead">
+          <span>LOCAL PLAYLIST (<b id="qCount">0</b>)</span>
+          <button id="qClear">Clear</button>
+        </div>
+        <div id="qList"><div class="qEmpty">No local tracks loaded. Click 📂 or drag-and-drop MP3/WAV files onto the player.</div></div>
+      </div>
+    </div>
+
+    <button id="gear" title="Lab & Suit Controls (O)" aria-label="Settings" aria-expanded="false">⚙</button>
+    <div id="panel" class="hide" role="dialog" aria-label="Settings">
+      <h2>UNDERGROUND LAB // MARK X</h2>
+
+      <label>Armor Variant</label>
+      <select id="suitSel">
+        <option value="mk85">Mark LXXXV (Crimson &amp; Gold)</option>
+        <option value="mk2">Mark II (Brushed Chrome)</option>
+        <option value="mk42">Mark XLII (Prodigal Gold)</option>
+        <option value="warmachine">War Machine (Gunmetal + Minigun)</option>
+        <option value="stealth">Mark XV Stealth (Obsidian)</option>
+      </select>
+
+      <label>Camera View</label>
+      <div class="camRow">
+        <button data-cam="wide" class="camBtn active" title="Key 1">Lab</button>
+        <button data-cam="armor" class="camBtn" title="Key 2">Armor</button>
+        <button data-cam="holo" class="camBtn" title="Key 3">Holo</button>
+        <button data-cam="orbit" class="camBtn" title="Key 4: Drag to orbit">Orbit</button>
+      </div>
+
+      <label>HUD &amp; Holo Accent</label>
+      <select id="palette">
+        <option value="reactor">Arc Reactor (Cyan &amp; Red)</option>
+        <option value="stark">Mark LXXXV (Gold &amp; Crimson)</option>
+        <option value="adaptive">Album Art Synced</option>
+        <option value="warmachine">War Machine (Steel &amp; Amber)</option>
+      </select>
+
+      <label>Render Quality</label>
+      <select id="qualitySel">
+        <option value="auto">Auto (adaptive)</option>
+        <option value="high">High</option>
+        <option value="balanced">Balanced</option>
+        <option value="eco">Eco</option>
+      </select>
+
+      <label>Audio sensitivity <b id="sensV">1.0×</b></label>
+      <input id="sens" type="range" min="0.4" max="2.5" step="0.1" value="1" />
+
+      <div class="chkGrid">
+        <label><span>Show HUD</span><input id="hudToggle" type="checkbox" checked /></label>
+        <label><span>Parallax</span><input id="parallax" type="checkbox" checked /></label>
+        <label><span>Robots</span><input id="robotsToggle" type="checkbox" checked /></label>
+        <label><span>Drones</span><input id="dronesToggle" type="checkbox" checked /></label>
+        <label><span>Open Visor</span><input id="visorToggle" type="checkbox" /></label>
+        <label><span>Reflections</span><input id="reflToggle" type="checkbox" checked /></label>
+        <label><span>3D Audio Viz</span><input id="vizToggle" type="checkbox" checked /></label>
+      </div>
+
+      <div class="row"><button id="reset">Reset</button><button id="close">Close</button></div>
+      <div id="hint">
+        <kbd>S</kbd> Suit Scan &nbsp;<kbd>M</kbd> Suit &nbsp;<kbd>F</kbd> Visor &nbsp;<kbd>D</kbd> Drones<br/>
+        <kbd>R</kbd> Bots &nbsp;<kbd>1-4</kbd> Cam &nbsp;<kbd>H</kbd> HUD &nbsp;<kbd>Space</kbd> Play
+      </div>
+    </div>
+    <div id="toast"></div>
+
+    <script async src="js/es-module-shims.js"></script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./js/threejs/three.module.js",
+          "three/addons/": "./js/threejs/jsm/"
+        }
+      }
+    </script>
+    <script src="js/color-thief.umd.js"></script>
+    <script type="module">
+      import * as THREE from "three";
+      import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+      import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+      import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+      import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+      import { buildUndergroundLab } from "./js/lab_scene.js";
+      import { FloorReflection, Governor, createOutputPass } from "./js/systems/render.js";
+
+      var newFont = new FontFace("digib", "url(./fonts/DS-DIGIB.TTF)", { weight: "normal" });
+      newFont.load().then((f) => document.fonts.add(f)).catch(() => {});
+
+      const container = document.getElementById("container");
+      const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: "high-performance" });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.08;
+      container.appendChild(renderer.domElement);
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x040810);
+      scene.fog = new THREE.FogExp2(0x040810, 0.022);
+
+      // Procedural Studio Reflection Environment (PMREM) for photorealistic metallic PBR reflections
+      {
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        const envScene = new THREE.Scene();
+        envScene.background = new THREE.Color(0x08101c);
+        const addPanel = (col, x, y, z, sx, sy, sz) => {
+          const m = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), new THREE.MeshBasicMaterial({ color: col }));
+          m.position.set(x, y, z); envScene.add(m);
+        };
+        addPanel(0xfff1d6,  6,  9,  6, 8, 0.5, 8);   // warm overhead key reflection
+        addPanel(0x52dcff, -8,  4, -6, 1, 7, 10);    // cool cyan lab rim reflection
+        addPanel(0xff3b42,  9,  3, -4, 1, 5, 7);     // subtle crimson accent reflection
+        addPanel(0xd8ecff,  0, 10,  0, 12, 0.4, 4);  // ceiling strip reflection
+        addPanel(0xfff4e4, -6.5, 4.5, 9, 3, 8, 0.4); // tall front softboxes: give the armor plates something to mirror
+        addPanel(0x39424c,  0, 3.5, 11, 9, 6, 0.4);
+        addPanel(0x9fd6ff,  7.5, 3.5, 9, 2, 6, 0.4);
+        scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+        pmrem.dispose();
+      }
+
+      // Cinematic Wide-Angle Perspective Camera (16:9 desktop composition)
+      const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.2, 120);
+      camera.position.set(0.2, 4.3, 13.8);
+
+      const controls = new OrbitControls(camera, container);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.06;
+      controls.target.set(0.0, 2.35, -2.8);
+      controls.minDistance = 4;
+      controls.maxDistance = 24;
+      controls.maxPolarAngle = Math.PI * 0.49;
+      controls.enabled = false;
+      controls.update();
+
+      const composer = new EffectComposer(renderer);
+      composer.addPass(new RenderPass(scene, camera));
+      const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.42, 0.55, 0.72);
+      composer.addPass(bloomPass);
+      // Bloom is blurry by definition: run it at half resolution.
+      { const full = bloomPass.setSize.bind(bloomPass); bloomPass.setSize = (w, h) => full(w / 2, h / 2); }
+      const outputPass = createOutputPass();
+      composer.addPass(outputPass);
+
+      window.workshop = buildUndergroundLab(scene);
+      const mirror = new FloorReflection(renderer, scene, window.workshop.floor);
+      renderer.shadowMap.autoUpdate = false;
+      window.workshop.ready.then((e) => { setTimeout(() => { governor.live = true; }, 3000); if (e) { mirror.hide = e.hideInMirror; mirror.show = e.proxies; } });
+
+      // Adaptive resolution: the same renderer and composer, just resized.
+      let wantMirror = true;
+      const applyLevel = (q) => {
+        const pr = Math.min(window.devicePixelRatio || 1, q.px >= 1 ? 1.5 : 1) * q.px;
+        renderer.setPixelRatio(pr); renderer.setSize(window.innerWidth, window.innerHeight);
+        composer.setPixelRatio(pr); composer.setSize(window.innerWidth, window.innerHeight);
+        const w = window.innerWidth * pr, h = window.innerHeight * pr;
+        outputPass.uniforms.uPx.value.set(1 / w, 1 / h);
+        mirror.enabled = wantMirror && q.refl > 0; mirror.scale = q.refl || 0.25; mirror.every = q.every; mirror.resize(w, h);
+      };
+      const governor = new Governor(applyLevel);
+      window.setQuality = (mode, refl) => { wantMirror = refl !== false; governor.set(mode); };
+      governor.set("auto");
+
+      // Camera Preset Transitions
+      const camGoal = {
+        pos: new THREE.Vector3(0.2, 4.3, 13.8),
+        tgt: new THREE.Vector3(0.0, 2.35, -2.8),
+        orbit: false,
+      };
+      window.setCameraPreset = function (preset) {
+        camGoal.orbit = preset === "orbit";
+        controls.enabled = camGoal.orbit;
+        window.isOrbitMode = camGoal.orbit;
+        if (preset === "wide") { camGoal.pos.set(0.2, 4.3, 13.8); camGoal.tgt.set(0.0, 2.35, -2.8); }
+        else if (preset === "armor") { camGoal.pos.set(-0.2, 2.9, 4.2); camGoal.tgt.set(-1.6, 2.35, -2.2); }
+        else if (preset === "holo") { camGoal.pos.set(3.2, 3.2, 7.6); camGoal.tgt.set(2.2, 2.0, 1.8); }
+        else if (preset === "orbit") { camGoal.pos.set(0.5, 4.6, 12.8); camGoal.tgt.set(0.0, 2.3, -2.5); }
+      };
+
+      window.addEventListener("resize", () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        applyLevel(Governor.TABLE[governor.level]);
+      });
+
+      // Pause cleanly when Lively pauses wallpaper (e.g., fullscreen games)
+      let isPausedByLively = false;
+      window.livelyWallpaperPlaybackChanged = function (data) {
+        try { isPausedByLively = !!JSON.parse(data).IsPaused; } catch (e) {}
+      };
+
+      let fpsCap = 30;
+      window.setFpsCap = (v) => { fpsCap = v ? 30 : 60; };
+
+      // Show scene immediately
+      document.getElementById("loader").style.display = "none";
+      container.classList.add("fadeIn");
+      if (window.__hud && window.__hud.applyAll) window.__hud.applyAll();
+
+      let lastFrame = 0, shadowTick = 0;
+      window.hudDriven = true; // hud.js draws from this loop, so the page has exactly one
+      function animate(now) {
+        requestAnimationFrame(animate);
+        if (isPausedByLively) { lastFrame = now; return; }
+        const interval = 1000 / fpsCap, gap = now - lastFrame;
+        if (gap < interval - 2) return; // 2 ms slack: otherwise vsync jitter turns 30 fps into 20
+        lastFrame = now;
+        governor.frame(gap, interval);
+        const dt = Math.min(0.1, gap / 1000);
+
+        const t = now * 0.001;
+        if (!camGoal.orbit) {
+          const px = (window.hudMouseX || 0) * (window.hudParallax ? 1.15 : 0);
+          const py = (window.hudMouseY || 0) * (window.hudParallax ? 0.55 : 0);
+          const swayX = Math.sin(t * 0.16) * 0.25;
+          camera.position.x += (camGoal.pos.x + px + swayX - camera.position.x) * 0.06;
+          camera.position.y += (camGoal.pos.y - py - camera.position.y) * 0.06;
+          camera.position.z += (camGoal.pos.z - camera.position.z) * 0.06;
+          controls.target.lerp(camGoal.tgt, 0.07);
+        }
+        controls.update();
+
+        if (window.hudDraw) window.hudDraw(now);
+        window.workshop.tick(t, window.hudLevel || 0, window.hudBins || null, dt);
+        if (shadowTick++ % 3 === 0) renderer.shadowMap.needsUpdate = true;
+        mirror.render(camera);
+        outputPass.uniforms.uTime.value = t;
+        composer.render(dt);
+      }
+      requestAnimationFrame(animate);
+    </script>
+    <script src="js/hud.js"></script>
+  </body>
+</html>
